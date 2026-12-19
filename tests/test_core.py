@@ -7,6 +7,8 @@
 
 from __future__ import annotations
 
+import os
+
 import pytest
 
 
@@ -101,12 +103,21 @@ def test_search_returns_results_for_rare_combo(tmp_path):
 # ---------------------------------------------------------------- 路径校验
 @pytest.mark.parametrize(
     "rel",
-    ["../../Windows/win.ini", "..\\..\\boot.ini", "产品图/../../../clients.json", "a/../../b"],
+    ["../../Windows/win.ini", "产品图/../../../clients.json", "a/../../b"],
 )
 def test_resolve_blocks_traversal(rel):
     from file_server import _resolve
 
     target, err = _resolve("files", rel)
+    assert target is None
+    assert "escapes" in err
+
+
+@pytest.mark.skipif(os.name != "nt", reason="反斜杠是 Windows 路径分隔符；POSIX 下只是普通文件名字符")
+def test_resolve_blocks_windows_backslash_traversal():
+    from file_server import _resolve
+
+    target, err = _resolve("files", "..\\..\\boot.ini")
     assert target is None
     assert "escapes" in err
 
