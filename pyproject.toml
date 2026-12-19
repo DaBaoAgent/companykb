@@ -1,0 +1,27 @@
+[project]
+name = "companykb"
+version = "1.0.0"
+description = "公司知识库中台（CompanyKB）—— MCP 检索/写入 + 任务看板 + HTTP 文件通道"
+requires-python = ">=3.11"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+# 原件树与运行时状态不参与静态检查
+exclude = [".venv", "data", "logs", "backup", "_trash", "inbox", "files", "agent_io", "source"]
+
+[tool.ruff.lint]
+# 起步只开「一定会出错」的规则：语法错误、未定义名、未使用导入/变量、无效转义。
+# 不开 I001（导入排序）：13 个脚本用「sys.path.insert 之后再 import」的写法，
+# 自动重排会把 import 挪到 insert 之前，直接把脚本搞崩。风格问题不值这个风险。
+select = ["E9", "F", "W6"]
+ignore = ["F401"]  # __init__.py 的 re-export 需要
+
+[tool.ruff.lint.per-file-ignores]
+"tools/verify_*.py" = ["E402"]   # 脚本先 sys.path.insert 再 import，顺序无法调整
+"server/kb/server.py" = ["E402"]
+"tools/ingest/*.py" = ["E402"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --tb=short"

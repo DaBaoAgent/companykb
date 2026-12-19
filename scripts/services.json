@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "comment": "统一服务清单：开机任务与看门狗都读它。port/health 判断存活；match 用于识别本服务自己的僵死进程；enabled=false 表示按需启动。日志里的 paths 相对于项目根。",
+  "services": [
+    {
+      "name": "kb-mcp",
+      "port": 8788,
+      "enabled": true,
+      "match": "kb.server",
+      "args": ["-m", "kb.server", "--host", "0.0.0.0", "--port", "8788"],
+      "workdir": "server",
+      "log": "logs/server.log",
+      "health": "/healthz",
+      "role": "MCP streamable HTTP: kb_* search/read/write + task_* board"
+    },
+    {
+      "name": "kb-file",
+      "port": 8789,
+      "enabled": true,
+      "match": "file_server.py",
+      "args": ["server/file_server.py", "--host", "0.0.0.0", "--port", "8789"],
+      "workdir": ".",
+      "log": "logs/file-server.log",
+      "health": "/healthz",
+      "role": "HTTP file channel: list / download / upload / trash / restore"
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+# ---- 运行时（全部不进 git） ----
+.venv/
+data/
+logs/
+backup/
+_trash/
+inbox/
+files/
+agent_io/
+clients.json
+source/
+reports/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+
+# ---- token / 凭据 ----
+*.token
+data/.issued/
+.env
+*.env
+
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+*.tmp
+*.bak
+*.bak-*

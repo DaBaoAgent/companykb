@@ -1,0 +1,28 @@
+name: ci
+
+# 只跑「不需要起服务」的检查：静态检查 + 纯逻辑单测。
+# 端到端契约（权限、回收站、文件服务）要连 8788/8789，放在本机用 tools/verify_p*.py 跑。
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: 安装依赖
+        run: pip install -r requirements-dev.txt
+
+      - name: 静态检查
+        run: ruff check server tools scripts tests
+
+      - name: 单元测试
+        run: pytest

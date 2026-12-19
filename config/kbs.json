@@ -1,0 +1,42 @@
+{
+  "version": 1,
+  "comment": "知识库清单（改完重启服务生效，不用改代码）。name=接口与权限里的英文标识；label=中文名（kb 参数也接受）；description=给 AI 客户端看的用途说明；readonly=true 拒绝 kb_write/kb_delete；routing=灌库 scan 时按相对路径自动归库的正则列表（按顺序先匹配先用，可不填）。",
+  "kbs": [
+    {
+      "name": "product",
+      "label": "产品资料",
+      "description": "产品参数表、说明书、卖点、详情页文案、规格书、画册",
+      "routing": ["产品|参数|说明书|详情页|卖点|型号|规格|画册|规格书"]
+    },
+    {
+      "name": "sop",
+      "label": "流程与规范",
+      "description": "SOP、作业规范、制度流程（真源在 source/ git 仓，本库只读）",
+      "readonly": true,
+      "routing": ["SOP|流程|规范|制度|作业指导"]
+    },
+    {
+      "name": "aftersale",
+      "label": "售后",
+      "description": "故障库、维修记录、退换处理、投诉话术",
+      "routing": ["售后|维修|故障|投诉|退换|返修|保修"]
+    },
+    {
+      "name": "training",
+      "label": "培训",
+      "description": "新人手册、平台规则、岗位话术、培训课件",
+      "routing": ["培训|课件|新人|话术|教程|教学|学习"]
+    },
+    {
+      "name": "marketing",
+      "label": "营销",
+      "description": "营销素材索引、爆款文案、投放数据、活动方案",
+      "routing": ["营销|文案|推广|投放|小红书|抖音|快手|直播|爆款|选题|公众号"]
+    },
+    {
+      "name": "common",
+      "label": "公司公共",
+      "description": "行政、合同、会议纪要、其他兜底"
+    }
+  ]
+}

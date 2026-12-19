@@ -1,0 +1,17 @@
+# 公司知识库中台 —— 服务端依赖
+# 协议层：mcp 2.0.0（Streamable HTTP / streamable_http_client）
+mcp==2.0.0
+# 中文检索：FTS5 + jieba 分词
+jieba>=0.42.1,<1
+# 灌库解析：docx / xlsx / xls / pptx / pdf
+python-docx>=1.1,<2
+openpyxl>=3.1,<4
+xlrd>=2.0,<3            # 老 .xls（openpyxl 只认 xlsx）
+python-pptx>=1.0,<2     # .pptx 正文与表格
+pymupdf>=1.24,<2
+# 图片：看板缩略图 / 图片尺寸处理
+Pillow>=10,<13
+# 编码嗅探（Windows 上 GBK/UTF-8 混杂的 txt）
+charset-normalizer>=3.3,<4
+# 验收脚本与 MCP 客户端冒烟（tools/verify_p*.py、smoke_mcp.py）
+httpx2>=2.5,<3
